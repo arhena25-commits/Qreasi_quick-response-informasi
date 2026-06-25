@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QReasi – Kantor Imigrasi Kelas III Non TPI Cianjur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D2B55;
+      --navy-mid:#1A3F75;
+      --gold:    #ebb114;
+      --gold-lt: #F0CA5E;
+      --white:   #FFFFFF;
+      --gray-bg: #F4F7FB;
+      --gray-lt: #E8EDF5;
+      --text:    #1C2B40;
+      --muted:   #5A6A80;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── TOPBAR ─────────────────────────────── */
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.72rem;
+      text-align: center;
+      padding: 6px 20px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── NAVBAR ─────────────────────────────── */
+    nav {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 48px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(13,43,85,0.08);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-logo {
+      width: 50px;
+      height: 50px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .nav-title h1 {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .nav-title span {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn-admin {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-admin:hover { background: var(--navy-mid); }
+
+    /* ── HERO ───────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #052452 55%, #1f5a96 100%);
+      padding: 72px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 30%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,162,39,0.18);
+      border: 1px solid rgba(201,162,39,0.4);
+      color: var(--gold-lt);
+      font-size: 0.90rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+    .hero h2 {
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+    .hero-brand {
+      font-size: 8rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .hero-brand .qr  { color: var(--white); }
+    .hero-brand .easi{ color: var(--gold); }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 32px;
+    }
+    .hero-sub strong { color: var(--gold-lt); font-weight: 600; }
+
+    /* Search */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      max-width: 800px;
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+    .search-wrap:focus-within { border-color: var(--gold); }
+    .search-icon {
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .search-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 16px 8px;
+      font-size: 0.9rem;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+    }
+    .search-wrap input::placeholder { color: #AAB4C2; }
+    .btn-search {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 16px 28px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+    }
+    .btn-search:hover { background: var(--gold-lt); }
+
+    .hero-badges {
+      display: flex;
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.78rem;
+    }
+    .badge .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .emblem-ring {
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 2px solid rgba(201,162,39,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    .emblem-ring::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,162,39,0.15);
+    }
+    .emblem-inner {
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    /* ── STATS BAR ──────────────────────────── */
+    .stats-bar {
+      background: var(--navy);
+      padding: 20px 48px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+    }
+    .stat-item {
+      text-align: center;
+      color: var(--white);
+    }
+    .stat-item .num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-item .lbl {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── MAIN CONTENT ────────────────────────── */
+    .main { padding: 64px 48px; background: var(--gray-bg); }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .section-header h3 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* ── CARD GRID ───────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      box-shadow: 0 2px 8px rgba(13,43,85,0.06);
+    }
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(13,43,85,0.12);
+    }
+    .card-icon {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: var(--gray-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+      transition: background 0.25s;
+    }
+    .card:hover .card-icon { background: rgba(201,162,39,0.12); }
+    .card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* card-grid row 2 */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card-wide {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+      padding: 22px 24px;
+    }
+    .card-wide .card-icon {
+      margin: 0;
+      width: 52px; height: 52px;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .card-wide h4 { margin-bottom: 4px; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-features {
+      display: flex;
+      gap: 40px;
+    }
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+    }
+    .feat-icon {
+      width: 36px; height: 36px;
+      background: rgba(201,162,39,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      border-radius: 12px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      text-decoration: none;
+    }
+    .footer-contact:hover { opacity: 0.9; }
+    .footer-contact .wa-icon {
+      font-size: 1.5rem;
+    }
+    .footer-contact div { font-size: 0.82rem; color: var(--white); }
+    .footer-contact div strong { display: block; font-size: 0.9rem; }
+
+    .footer-bottom {
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 48px 20px 56px; }
+      .hero-visual { display: none; }
+      .hero h2 { font-size: 1.6rem; }
+      .hero-brand { font-size: 2.8rem; }
+      .stats-bar { gap: 28px; padding: 20px; flex-wrap: wrap; }
+      .main { padding: 40px 20px; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid-3 { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; padding: 24px 20px; }
+      .footer-features { flex-wrap: wrap; gap: 20px; }
+      .footer-bottom { flex-direction: column; gap: 6px; padding: 16px 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body></body>>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  Kantor Imigrasi Kelas III Non TPI Cianjur &nbsp;|&nbsp; Sistem Informasi Internal QReasi
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <img src="LOGO_IMIGRASI.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+    <div class="nav-title">
+      <h1>Kantor Imigrasi<br>Kelas III Non TPI Cianjur</h1>
+      <span>Direktorat Jenderal Imigrasi</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Beranda</a></li>
+    <li><a href="https://drive.google.com/drive/folders/1nSiBRcGk516uchZEPbu_cf1oNQ5jmahv?usp=sharing">Informasi terbaru</a></li>
+    <li><a href="https://drive.google.com/drive/folders/1jQq4HjfD6sBrMP9bSXrSNiBdGr1E05pK?usp=sharing">Tata Naskah</a></li>
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sistem Informasi Internal</div>
+    <h2>Selamat Datang di</h2>
+    <div class="hero-brand">
+      <span class="qr">QR</span><span class="easi">easi</span>
+    </div>
+    <p class="hero-sub">
+      <strong>Quick Response &amp; Informasi</strong> — Platform terpadu pengelolaan
+      dokumen &amp; informasi Kantor Imigrasi Cianjur.
+    </p>
+
+    <div class="hero-badges">
+      <div class="badge"><span class="dot"></span> Aman &amp; Terpercaya</div>
+      <div class="badge"><span class="dot"></span> Cepat &amp; Efisien</div>
+      <div class="badge"><span class="dot"></span> Terstruktur &amp; Terorganisir</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+  <div class="emblem-ring">
+    <img src="LOGO_IMIGRASI.png" 
+         style="width:250px; height:250px; object-fit:contain; border-radius:30%;"/>
+  </div>
+</div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <div class="section-header">
+    <div class="section-label">Kategori Dokumen</div>
+    <h3>Akses Cepat Dokumen</h3>
+    <p>Temukan semua dokumen operasional kantor dalam satu platform yang terintegrasi.</p>
+  </div>
+
+  <!-- Row 1: 5 cards -->
+  <div class="card-grid">
+    <a class="card" href="https://drive.google.com/drive/folders/12tYNGyzbzi7gC7BVlP-5tyDizrrgHVRm?usp=sharing">
+      <div class="card-icon">📋</div>
+      <h4>Surat Edaran (SE)</h4>
+      <p>SE terbaru dan arsip SE tahun berjalan</p>
+    </a>
+    <a class="card" href="https://drive.google.com/drive/folders/1ikCVji9YoCUbCZ7n5VGzA_-hoGi3QGp-?usp=sharing">
+      <div class="card-icon">📜</div>
+      <h4>Surat Keputusan (SK)</h4>
+      <p>SK Jabatan, SK tim kerja dan SK operasional</p>
+    </a>
+    <a class="card" href="https://drive.google.com/drive/folders/1GBnHlPG4JlToOs4YkH8y1vP5aJsfS4g7?usp=sharing">
+      <div class="card-icon">✉️</div>
+      <h4>Nota Dinas</h4>
+      <p>Komunikasi internal antar subseksi/urusan</p>
+    </a>
+    <a class="card" href="https://drive.google.com/drive/folders/1G4nzkFfpW4Wia_4rrSGIO58ItnHfWuIY?usp=sharing">
+      <div class="card-icon">📊</div>
+      <h4>Laporan</h4>
+      <p>Folder khusus untuk laporan harian/bulanan</p>
+    </a>
+    <a class="card" href="https://drive.google.com/drive/folders/1jQq4HjfD6sBrMP9bSXrSNiBdGr1E05pK?usp=sharing">
+      <div class="card-icon">📝</div>
+      <h4>Tata Naskah</h4>
+      <p>Pedoman &amp; template pembuatan surat</p>
+    </a>
+  </div>
+
+  <br/>
+
+  <!-- Row 2: 3 wide cards -->
+  <div class="card-grid">
+    <a class="card" href="https://drive.google.com/drive/folders/1db6nD7l3r7HuiGbyPv5C920-kzHG86dx?usp=sharing">
+      <div class="card-icon">📂</div>
+      <div>
+        <h4>Excel</h4>
+        <p>Surat keluar &amp; data pegawai</p>
+      </div>
+    </a>
+    <a class="card" href="https://drive.google.com/drive/u/0/folders/1CtYhO6vcTNhy0x78vlohgSspk-DhEEXV">
+      <div class="card-icon">🔖</div>
+      <div>
+        <h4>Disposisi</h4>
+        <p>Surat masuk sudah ditindaklanjuti</p>
+      </div>
+    </a>
+    <a class="card" href="https://drive.google.com/drive/folders/1yeVzgSU5pf7-jylmBEv_0KtZiP756__D?usp=sharing">
+      <div class="card-icon">✅</div>
+      <div>
+        <h4>Standard Operating Procedure (SOP)</h4>
+        <p>Kumpulan dokumen SOP</p>
+      </div>
+    </a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-features">
+      <div class="feat">
+        <div class="feat-icon">🛡️</div>
+        Aman &amp; Terpercaya
+      </div>
+      <div class="feat">
+        <div class="feat-icon">⚡</div>
+        Cepat &amp; Efisien
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🗂️</div>
+        Terstruktur &amp; Terorganisir
+      </div>
+    </div>
+    <a class="footer-contact" href="https://wa.me/6283807435834" target="_blank">
+      <span class="wa-icon">💬</span>
+      <div>
+        Hubungi admin<br>
+        <strong>083807435834</strong>
+      </div>
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 QReasi — Kantor Imigrasi Kelas III Non TPI Cianjur</div>
+    <div>Direktorat Jenderal Imigrasi, <span>Kementerian Imigrasi dan Pemasyarakatan</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
