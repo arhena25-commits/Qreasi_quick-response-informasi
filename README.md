@@ -1,0 +1,1 @@
+# Qreasi_quick-response-informasi
